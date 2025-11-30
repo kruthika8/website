@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Wanderlust — Travel Agency</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#hero">Wanderlust</a>
+
+      <button id="nav-toggle" aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="hamburger"></span>
+      </button>
+
+      <nav id="primary-nav" class="nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#packages">Destination</a></li>
+          <li><a class="cta-contact" href="#contact">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero-inner">
+      <h1>Explore India with Us</h1>
+      <p class="hero-sub">Unforgettable adventures to every amazing corner of India</p>
+      <a class="btn hero-cta" href="#contact">Book Now</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about-section">
+    <div class="container about-container">
+      <div class="about-text">
+        <h2>About Us</h2>
+        <p>
+          We design custom travel experiences. Local guides, curated stays and seamless service.
+          Wanderlust was created with one simple purpose: to make travel easy, affordable, and extraordinary for everyone.
+        </p>
+        <p>
+          Our experts work closely with local communities and premium travel partners to bring you the best deals and unique experiences.
+          From planning to support, we make every journey unforgettable.
+        </p>
+      </div>
+
+      <div class="about-images">
+        <!-- If you move this image into images/, update the src to images/about.png -->
+        <img src="images/images/about.png" alt="About Wanderlust" width="420" height="280" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP VALUES -->
+  <section id="values" class="values-section">
+    <div class="container values-inner">
+      <h2>Top Values for You</h2>
+      <p class="values-summary">Try a variety of benefits when using our service</p>
+
+      <div class="values-grid">
+        <article class="value-card">
+          <div class="icon">✈️</div>
+          <h3>Flight Booking</h3>
+          <p>Assistance with finding and booking the best flights.</p>
+        </article>
+
+        <article class="value-card">
+          <div class="icon">🏨</div>
+          <h3>Hotel Reservations</h3>
+          <p>Hand-picked stays from budget to premium options.</p>
+        </article>
+
+        <article class="value-card">
+          <div class="icon">🚗</div>
+          <h3>Car Rentals</h3>
+          <p>Reliable cars, flexible pickup and drop-off options.</p>
+        </article>
+
+        <article class="value-card value-card--center">
+          <div class="icon">🧭</div>
+          <h3>Adventures & Activities</h3>
+          <p>Local guides, tours and unique experiences to choose from.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section id="packages" class="packages-section">
+    <div class="container">
+      <h2>Popular Packages</h2>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-media"><img src="images/images/img1.png" alt="Discover the South"></div>
+          <div class="card-body"><h3>Discover the Soul of India in the South</h3><p class="meta">3 nights · flight + hotel · starting ₹12,999</p></div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/images/img2.png" alt="Misty Hills"></div>
+          <div class="card-body"><h3>Misty Hills Retreat</h3><p class="meta">4 nights · guided treks · starting ₹9,499</p></div>
+        </article>
+
+        <article class="card">
+          <div class="card-media"><img src="images/images/img4.png" alt="City highlights"></div>
+          <div class="card-body"><h3>City Highlights Tour</h3><p class="meta">2 nights · city pass · starting ₹5,999</p></div>
+        </article>
+      </div>
+
+      <div class="cards-row-centered">
+        <article class="card center-card">
+          <div class="card-media"><img src="images/images/img5.png" alt="Energy of Mysore"></div>
+          <div class="card-body"><h3>Energy of Mysore</h3><p class="meta">5 nights · Mysore · starting ₹22,499</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT (NETLIFY-FRIENDLY FORM) -->
+  <section id="contact" class="contact-section">
+    <div class="container narrow">
+      <h2>Contact Us / Book Now</h2>
+
+      <!-- Netlify form: keep data-netlify and hidden form-name input -->
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contactForm" class="form">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hidden"><label>Don’t fill this out if human: <input name="bot-field"></label></p>
+
+        <label>Full name
+          <input type="text" name="name" required>
+        </label>
+
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+
+        <label>Phone
+          <input type="tel" name="phone">
+        </label>
+
+        <label>Message
+          <textarea name="message" rows="4"></textarea>
+        </label>
+
+        <div style="margin-top:12px;">
+          <button type="submit" class="btn">Send Message</button>
+        </div>
+      </form>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Wanderlust. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const navToggle = document.getElementById('nav-toggle');
+      const nav = document.getElementById('primary-nav');
+
+      navToggle.addEventListener('click', () => {
+        const expanded = navToggle.getAttribute('aria-expanded') === 'true' || false;
+        navToggle.setAttribute('aria-expanded', !expanded);
+        nav.classList.toggle('open');
+      });
+
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function (e) {
+          const targetId = this.getAttribute('href').slice(1);
+          const el = document.getElementById(targetId);
+          if (el) {
+            e.preventDefault();
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            nav.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      const form = document.getElementById('contactForm');
+      form && form.addEventListener('submit', function () {
+        // Netlify handles the actual form POST; show a small client confirmation
+        setTimeout(() => alert('Thanks — we received your message!'), 300);
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
